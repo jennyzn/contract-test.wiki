@@ -3,7 +3,7 @@
 
 For applications that communicate via HTTP, these "messages" would be the HTTP request and response, and for an application that used queues, this would be the message that goes on the queue.
 
-In practice, a common way of implementing contract tests is to check that all the calls to your test doubles return the same results as a call to the real application would. [_ref_](https://docs.pact.io/)
+In practice, a common way of implementing contract tests is to **check that all the calls to your test doubles return the same results as a call to the real application would**. [_ref_](https://docs.pact.io/)
 
 ### Problem:
 One of the most common cases of using a TestDouble is when you are communicating with an external service. Typically such services are being maintained by a different team, they may be subject to slow, and unreliable networks, and maybe unreliable themselves. That's why a test double is handy, it stops your own tests from being slow and unreliable. But testing against a double always raises the question of whether the double is indeed an accurate representation of the external service, and what happens if the external service changes its contract? [ref](https://martinfowler.com/bliki/ContractTest.html)
@@ -13,7 +13,10 @@ Ensure the double is indeed an accurate representation of the external service [
 ![](https://martinfowler.com/bliki/images/contractTest/sketch.png)
 
 ### frequency to run cases:
-These tests need not be run as part of your regular deployment pipeline. Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just once a day is plenty. [ref](https://martinfowler.com/bliki/ContractTest.html)
+A good way to deal with this is to run your own tests against the double, but to periodically run a separate set of contract tests that checks all the calls against your test doubles return the same results as a call to the external service would. A failure in any of these contract tests implies you need to update your test doubles, and probably your code to take into account the service contract change.
+
+**These tests need not be run as part of your regular deployment pipeline.** Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just **once a day** is plenty. [ref](https://martinfowler.com/bliki/ContractTest.html)
+
 
 ### Contract Tests vs Functional Tests:
 This section answers questions:
