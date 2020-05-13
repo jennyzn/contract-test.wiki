@@ -16,6 +16,12 @@ Ensure the double is indeed an accurate representation of the external service [
 These tests need not be run as part of your regular deployment pipeline. Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just once a day is plenty. [ref](https://martinfowler.com/bliki/ContractTest.html)
 
 ### Contract Tests vs Functional Tests:
+This section answers questions:
+
+* what's the difference between Contract Tests and Functional Tests?*
+* How to write contract test cases?
+* How many negative cases should be written?
+
 [_ref_](https://docs.pact.io/consumer/contract_tests_not_functional_tests)
 
 Contract tests focus on the messages that flow between a consumer and provider, while functional tests also ensure that the correct side effects have occurred.For example, imagine an endpoint for a collection of /orders that accepts a POST request to create a new order. A contract test would ensure that the consumer and provider had a shared and accurate understanding of the request and response required to create an order, while a functional test for the provider would ensure that when a given request was made, that an Order with the correct attributes was actually persisted to the underlying datastore. A contract test does not check for side effects.
