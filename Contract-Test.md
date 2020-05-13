@@ -9,25 +9,39 @@ In practice, a common way of implementing contract tests is to **check that all 
 One of the most common cases of using a TestDouble is when you are communicating with an external service. Typically such services are being maintained by a different team, they may be subject to slow, and unreliable networks, and maybe unreliable themselves. That's why a test double is handy, it stops your own tests from being slow and unreliable. But testing against a double always raises the question of whether the double is indeed an accurate representation of the external service, and what happens if the external service changes its contract? [ref](https://martinfowler.com/bliki/ContractTest.html)
 
 ### Usage: 
-Ensure the double is indeed an accurate representation of the external service [ref](https://martinfowler.com/bliki/ContractTest.html)
+Explicitly verify the double is indeed an accurate representation of the external service [ref](https://martinfowler.com/bliki/ContractTest.html)
 ![](https://martinfowler.com/bliki/images/contractTest/sketch.png)
 
-### frequency to run cases:
+### Where and what's the frequency to run cases:
+key points: 
+* separate integration tests in the CI build pipeline so that external outages don't block development.
+* running just once a day is plenty
+
 A good way to deal with this is to run your own tests against the double, but to periodically run a separate set of contract tests that checks all the calls against your test doubles return the same results as a call to the external service would. A failure in any of these contract tests implies you need to update your test doubles, and probably your code to take into account the service contract change.
 
 **These tests need not be run as part of your regular deployment pipeline.** Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just **once a day** is plenty. [ref](https://martinfowler.com/bliki/ContractTest.html)
 
 Actions:
 * periodically run a separate set of contract tests
-* setup communication channel with external service
+* setup communication channel with external service (important)
 * trigger a task to get things consistent when test cases fail
+
 ### Consumer-Driven Contracts:
 To reduce the chances of unexpected breaks in contracts, it's useful to move to a Consumer Driven Contracts approach. You can facilitate this by letting the supplier team have copies of your contract tests so they can run them as part of their build pipeline.
+
+Ideally, the contract test suites written by each consuming team are packaged and runnable in the build pipelines for the producing services. In this way, the maintainers of the producing service know the impact of their changes on their consumers. [ref](https://martinfowler.com/articles/microservice-testing/#testing-contract-introduction)
+
+### Tools to aid in writing contract tests
+* [Pact](https://github.com/realestate-com-au/pact) - Active
+* [Pacto](https://github.com/thoughtworks/pacto) - Archived
+* [Janus](https://github.com/gga/janus) - Inactive
+
+we want to point out that consumer-driven contract testing is a technique and an attitude that requires no special tool to implement. We love frameworks like Pact because they make proper contract tests easier to implement in certain contexts. But we have noticed a tendency for teams to focus on the framework rather than on the general practice. Writing Pact tests is not a guarantee that you are creating consumer-driven contracts; likewise, in many situations you should be creating good consumer-driven contracts even where no pre-built testing tool exists. [ref](https://www.thoughtworks.com/radar/techniques/consumer-driven-contract-testing)
 
 ### Contract Tests vs Functional Tests:
 This section answers questions:
 
-* what's the difference between Contract Tests and Functional Tests?*
+* what's the difference between Contract Tests and Functional Tests?
 * How to write contract test cases?
 * How many negative cases should be written?
 
