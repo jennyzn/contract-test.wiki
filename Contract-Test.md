@@ -1,4 +1,9 @@
-What's the contract test?
+### What's the contract test?
+**Contract testing** is a technique for testing an integration point by checking each application in isolation to ensure the messages it sends or receives conform to a shared understanding that is documented in a "contract".
+
+For applications that communicate via HTTP, these "messages" would be the HTTP request and response, and for an application that used queues, this would be the message that goes on the queue.
+
+In practice, a common way of implementing contract tests is to check that all the calls to your test doubles return the same results as a call to the real application would. [_ref_](https://docs.pact.io/)
 
 ### Problem:
 One of the most common cases of using a TestDouble is when you are communicating with an external service. Typically such services are being maintained by a different team, they may be subject to slow, and unreliable networks, and maybe unreliable themselves. That's why a test double is handy, it stops your own tests from being slow and unreliable. But testing against a double always raises the question of whether the double is indeed an accurate representation of the external service, and what happens if the external service changes its contract? [ref](https://martinfowler.com/bliki/ContractTest.html)
