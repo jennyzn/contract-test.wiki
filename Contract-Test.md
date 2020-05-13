@@ -17,6 +17,12 @@ A good way to deal with this is to run your own tests against the double, but to
 
 **These tests need not be run as part of your regular deployment pipeline.** Your regular pipeline is based on the rhythm of changes to your code, but these tests need to be based on the rhythm of changes to the external service. Often running just **once a day** is plenty. [ref](https://martinfowler.com/bliki/ContractTest.html)
 
+Actions:
+* periodically run a separate set of contract tests
+* setup communication channel with external service
+* trigger a task to get things consistent when test cases fail
+### Consumer-Driven Contracts:
+To reduce the chances of unexpected breaks in contracts, it's useful to move to a Consumer Driven Contracts approach. You can facilitate this by letting the supplier team have copies of your contract tests so they can run them as part of their build pipeline.
 
 ### Contract Tests vs Functional Tests:
 This section answers questions:
@@ -27,7 +33,7 @@ This section answers questions:
 
 [_ref_](https://docs.pact.io/consumer/contract_tests_not_functional_tests)
 
-Contract tests focus on the messages that flow between a consumer and provider, while functional tests also ensure that the correct side effects have occurred.For example, imagine an endpoint for a collection of /orders that accepts a POST request to create a new order. A contract test would ensure that the consumer and provider had a shared and accurate understanding of the request and response required to create an order, while a functional test for the provider would ensure that when a given request was made, that an Order with the correct attributes was actually persisted to the underlying datastore. A contract test does not check for side effects.
+Contract tests focus on the messages that flow between a consumer and provider, while functional tests also ensure that the correct side effects have occurred. For example, imagine an endpoint for a collection of /orders that accepts a POST request to create a new order. A contract test would ensure that the consumer and provider had a shared and accurate understanding of the request and response required to create an order, while a functional test for the provider would ensure that when a given request was made, that an Order with the correct attributes was actually persisted to the underlying datastore. A contract test does not check for side effects.
 
 A more subtle distinction is required when it comes to contract testing interactions that don't have side effects, like validation error responses.
 
