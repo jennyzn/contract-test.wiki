@@ -35,7 +35,9 @@ The sum of all consumer contract tests defines the overall service contract
 
 ### Tools to aid in writing contract tests
 * [Pact](https://github.com/realestate-com-au/pact) - Active
-* [Pacto](https://github.com/thoughtworks/pacto) - Archived
+[pact-jvm](https://github.com/DiUS/pact-jvm) -Active : JVM implementation of the consumer driven contract library [pact](https://github.com/pact-foundation/pact-specification).
+
+* [Pacto](https://github.com/thoughtworks/pacto) - Inactive
 * [Janus](https://github.com/gga/janus) - Inactive
 
 we want to point out that consumer-driven contract testing is a technique and an attitude that requires no special tool to implement. We love frameworks like Pact because they make proper contract tests easier to implement in certain contexts. But we have noticed a tendency for teams to focus on the framework rather than on the general practice. Writing Pact tests is not a guarantee that you are creating consumer-driven contracts; likewise, in many situations you should be creating good consumer-driven contracts even where no pre-built testing tool exists. [ref](https://www.thoughtworks.com/radar/techniques/consumer-driven-contract-testing)
@@ -54,7 +56,7 @@ we want to point out that consumer-driven contract testing is a technique and an
 
 **Microservice architectures provide more options for where and how to test.**[ref](https://martinfowler.com/articles/microservice-testing/#conclusion-options)
 
-By breaking a system up into small well defined services, additional boundaries are exposed that were previously hidden. These boundaries provide opportunities and flexibility in terms of the type and level of testing that can be employed.
+By breaking a system up into small well-defined services, additional boundaries are exposed that were previously hidden. These boundaries provide opportunities and flexibility in terms of the type and level of testing that can be employed.
 
 **The test pyramid helps us to maintain a balance between the different types of test** [ref](https://martinfowler.com/articles/microservice-testing/#conclusion-test-pyramid)
 
@@ -145,3 +147,6 @@ When writing a test for an interaction, ask yourself what you are trying to cove
 * breaking changes by the provider on end-points or payload
 
 In short, your scenarios should not dig into the business logic of the Provider but should stick with verifying that Consumer and Provider have a shared understanding of what requests and responses will be. In our example of validation, write scenarios about how the validation fails, not why the validation fails.
+
+### Get started with JVM Pact
+https://github.com/DiUS/pact-workshop-jvm
