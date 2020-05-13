@@ -48,8 +48,17 @@ we want to point out that consumer-driven contract testing is a technique and an
 * A component test limits the scope of the exercised software to a portion of the system under test, manipulating the system through internal code interfaces and using test doubles to isolate the code under test from other components.
 * An integration contract test is a test at the boundary of an external service verifying that it meets the contract expected by a consuming service.
 * An end-to-end test verifies that a system meets external requirements and achieves its goals, testing the entire system, from end to end. 
-
+![summary of test methods](https://github.com/jennyzn/contract-test/blob/master/summary%20of%20test%20methods.JPG)[ref](https://martinfowler.com/articles/microservice-testing/#conclusion-summary)
 ![testing strategies ](https://github.com/jennyzn/contract-test/blob/master/image.png)
+[ref](https://martinfowler.com/articles/microservice-testing/#testing-progress-3)
+
+**Microservice architectures provide more options for where and how to test.**[ref](https://martinfowler.com/articles/microservice-testing/#conclusion-options)
+
+By breaking a system up into small well defined services, additional boundaries are exposed that were previously hidden. These boundaries provide opportunities and flexibility in terms of the type and level of testing that can be employed.
+
+**The test pyramid helps us to maintain a balance between the different types of test** [ref](https://martinfowler.com/articles/microservice-testing/#conclusion-test-pyramid)
+
+![test pyramid](https://github.com/jennyzn/contract-test/blob/master/test%20pyramid.JPG)
 ### Contract Tests vs Functional Tests:
 This section answers questions:
 
