@@ -31,6 +31,8 @@ To reduce the chances of unexpected breaks in contracts, it's useful to move to 
 
 Ideally, the contract test suites written by each consuming team are packaged and runnable in the build pipelines for the producing services. In this way, the maintainers of the producing service know the impact of their changes on their consumers. [ref](https://martinfowler.com/articles/microservice-testing/#testing-contract-introduction)
 
+The sum of all consumer contract tests defines the overall service contract
+
 ### Tools to aid in writing contract tests
 * [Pact](https://github.com/realestate-com-au/pact) - Active
 * [Pacto](https://github.com/thoughtworks/pacto) - Archived
@@ -38,6 +40,16 @@ Ideally, the contract test suites written by each consuming team are packaged an
 
 we want to point out that consumer-driven contract testing is a technique and an attitude that requires no special tool to implement. We love frameworks like Pact because they make proper contract tests easier to implement in certain contexts. But we have noticed a tendency for teams to focus on the framework rather than on the general practice. Writing Pact tests is not a guarantee that you are creating consumer-driven contracts; likewise, in many situations you should be creating good consumer-driven contracts even where no pre-built testing tool exists. [ref](https://www.thoughtworks.com/radar/techniques/consumer-driven-contract-testing)
 
+### Unit Test, Integration Test, Component Test, Contract Test, and End-to-End Test
+[ref](https://martinfowler.com/articles/microservice-testing/#testing-unit-introduction)
+
+* A unit test exercises the smallest piece of testable software in the application to determine whether it behaves as expected. 
+* An integration test verifies the communication paths and interactions between components to detect interface defects.
+* A component test limits the scope of the exercised software to a portion of the system under test, manipulating the system through internal code interfaces and using test doubles to isolate the code under test from other components.
+* An integration contract test is a test at the boundary of an external service verifying that it meets the contract expected by a consuming service.
+* An end-to-end test verifies that a system meets external requirements and achieves its goals, testing the entire system, from end to end. 
+
+![testing strategies ](https://github.com/jennyzn/contract-test/blob/master/image.png)
 ### Contract Tests vs Functional Tests:
 This section answers questions:
 
